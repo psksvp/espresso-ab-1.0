@@ -56,8 +56,8 @@ sf_equal(pset_family F1, pset_family F2)
 		return(FALSE);
 	}
 	
-	list1 = sf_sort(F1, (qsort_compare_func) descend);
-	list2 = sf_sort(F2, (qsort_compare_func) descend);
+	list1 = sf_sort(F1, descend);
+	list2 = sf_sort(F2, descend);
 
 	for(i = 0; i < count; i++){
 		if(!setp_equal(list1[i],list2[i])){
