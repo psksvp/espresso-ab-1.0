@@ -52,7 +52,7 @@ pcover reduce(pset_family F, pset_family D)
     if (use_random_order)
 	F = random_order(F);
     else {
-	F = toggle ? sort_reduce(F) : mini_sort(F, (qsort_compare_func) descend);
+	F = toggle ? sort_reduce(F) : mini_sort(F, descend);
 	toggle = ! toggle;
     }
 

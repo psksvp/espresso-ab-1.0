@@ -39,7 +39,7 @@ typedef struct {
 /* essentiality.c */ extern pset_family etr_order (pset_family F, pset_family E, pset_family R, pset c, pset d);
 /* essentiality.c */ extern void aux_etr_order (pset_family F, pset_family E, pset_family R, pset c, pset d);
 /* essentiality.c */ extern pset_family get_mins (pset c);
-/* essentiality.c */ extern int ascending (VAR *p1, VAR *p2);
+/* essentiality.c */ extern int ascending (const void *p1, const void *p2);
 /* util_signature.c */ extern void set_time_limit (int seconds);
 /* util_signature.c */ extern void print_cover (pset_family F, char *name);
 /* util_signature.c */ extern int sf_equal (pset_family F1, pset_family F2);
@@ -49,7 +49,7 @@ typedef struct {
 /* util_signature.c */ extern void s_runtime (long total);
 /* sigma.c */ extern pset get_sigma (pset_family R, register pset c);
 /* sigma.c */ extern void set_not (pset c);
-/* signature.c */ extern void cleanup (void);
+/* signature.c */ extern void cleanup (int sig);
 /* signature.c */ extern pset_family signature (pset_family F1, pset_family D1, pset_family R1);
 /* signature.c */ extern pset_family generate_primes (pset_family F, pset_family R);
 /* signature_exact.c */ extern pset_family signature_minimize_exact (pset_family ESCubes, pset_family ESSet);

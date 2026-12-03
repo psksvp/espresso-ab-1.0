@@ -52,7 +52,7 @@ pcover expand(pset_family F, pset_family R, int nonsparse)
     if (use_random_order)
 	F = random_order(F);
     else
-	F = mini_sort(F, (qsort_compare_func) ascend);
+	F = mini_sort(F, ascend);
 
     /* Allocate memory for variables needed by expand1() */
     RAISE = new_cube();

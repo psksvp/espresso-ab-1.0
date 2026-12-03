@@ -29,8 +29,8 @@ pset_family sf_contain(pset_family A)
     pset *A1;
     pset_family R;
 
-    A1 = sf_sort(A, (qsort_compare_func) descend);           /* sort into descending order */
-    cnt = rm_equal(A1, (qsort_compare_func) descend);        /* remove duplicates */
+    A1 = sf_sort(A, descend);           /* sort into descending order */
+    cnt = rm_equal(A1, descend);        /* remove duplicates */
     cnt = rm_contain(A1);               /* remove contained sets */
     R = sf_unlist(A1, cnt, A->sf_size); /* recreate the set family */
     sf_free(A);
@@ -50,8 +50,8 @@ pset_family sf_rev_contain(pset_family A)
     pset *A1;
     pset_family R;
 
-    A1 = sf_sort(A, (qsort_compare_func) ascend);            /* sort into ascending order */
-    cnt = rm_equal(A1, (qsort_compare_func) ascend);         /* remove duplicates */
+    A1 = sf_sort(A, ascend);            /* sort into ascending order */
+    cnt = rm_equal(A1, ascend);         /* remove duplicates */
     cnt = rm_rev_contain(A1);           /* remove containing sets */
     R = sf_unlist(A1, cnt, A->sf_size); /* recreate the set family */
     sf_free(A);
@@ -74,8 +74,8 @@ pset_family sf_ind_contain(pset_family A, int *row_indices)
     pset *A1;
     pset_family R;
 
-    A1 = sf_sort(A, (qsort_compare_func) descend);           /* sort into descending order */
-    cnt = rm_equal(A1, (qsort_compare_func) descend);        /* remove duplicates */
+    A1 = sf_sort(A, descend);           /* sort into descending order */
+    cnt = rm_equal(A1, descend);        /* remove duplicates */
     cnt = rm_contain(A1);               /* remove contained sets */
     R = sf_ind_unlist(A1, cnt, A->sf_size, row_indices, A->data);
     sf_free(A);
@@ -91,8 +91,8 @@ pset_family sf_dupl(pset_family A)
     register pset *A1;
     pset_family R;
 
-    A1 = sf_sort(A, (qsort_compare_func) descend);           /* sort the set family */
-    cnt = rm_equal(A1, (qsort_compare_func) descend);        /* remove duplicates */
+    A1 = sf_sort(A, descend);           /* sort the set family */
+    cnt = rm_equal(A1, descend);        /* remove duplicates */
     R = sf_unlist(A1, cnt, A->sf_size); /* recreate the set family */
     sf_free(A);
     return R;
@@ -114,7 +114,7 @@ pset_family sf_union(pset_family A, pset_family B)
     pset *A1 = sf_list(A), *B1 = sf_list(B), *E1;
 
     E1 = ALLOC(pset, MAX(A->count, B->count) + 1);
-    cnt = rm2_equal(A1, B1, E1, (qsort_compare_func) descend);
+    cnt = rm2_equal(A1, B1, E1, descend);
     cnt += rm2_contain(A1, B1) + rm2_contain(B1, A1);
     R = sf_merge(A1, B1, E1, cnt, A->sf_size);
     sf_free(A); sf_free(B);
@@ -135,8 +135,8 @@ pset_family dist_merge(pset_family A, pset mask)
     pset_family R;
 
     set_copy(cube.temp[0], mask);
-    A1 = sf_sort(A, (qsort_compare_func) d1_order);
-    cnt = d1_rm_equal(A1, (qsort_compare_func) d1_order);
+    A1 = sf_sort(A, d1_order);
+    cnt = d1_rm_equal(A1, d1_order);
     R = sf_unlist(A1, cnt, A->sf_size);
     sf_free(A);
     return R;

@@ -34,7 +34,7 @@ signature(pset_family F1, pset_family D1, pset_family R1)
 	R = unravel(R, cube.num_binary_vars);
 	R = sf_contain(R);
 
-	xcpu_action.sa_handler = (void (*)()) cleanup;
+	xcpu_action.sa_handler = cleanup;
 	sigemptyset (&xcpu_action.sa_mask);
 	xcpu_action.sa_flags = 0;
 	sigaction (SIGXCPU, &xcpu_action, NULL);
@@ -142,8 +142,9 @@ generate_primes(pset_family F, pset_family R)
 }
 
 void
-cleanup(void)
+cleanup(int sig)
 {
+	(void) sig;
 	s_runtime(ptime() - start_time);	
 	printf("CPU Limit Exceeded\n");
 	exit(1);

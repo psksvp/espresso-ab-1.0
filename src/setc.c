@@ -382,9 +382,9 @@ bool ccommon(register pset a, register pset b, register pset cof)
 */
 
 /* descend -- comparison for descending sort on set size */
-int descend(pset *a, pset *b)
+int descend(const void *a, const void *b)
 {
-    register pset a1 = *a, b1 = *b;
+    register pset a1 = *(const pset *)a, b1 = *(const pset *)b;
     if (SIZE(a1) > SIZE(b1)) return -1;
     else if (SIZE(a1) < SIZE(b1)) return 1;
     else {
@@ -397,9 +397,9 @@ int descend(pset *a, pset *b)
 }
 
 /* ascend -- comparison for ascending sort on set size */
-int ascend(pset *a, pset *b)
+int ascend(const void *a, const void *b)
 {
-    register pset a1 = *a, b1 = *b;
+    register pset a1 = *(const pset *)a, b1 = *(const pset *)b;
     if (SIZE(a1) > SIZE(b1)) return 1;
     else if (SIZE(a1) < SIZE(b1)) return -1;
     else {
@@ -413,9 +413,9 @@ int ascend(pset *a, pset *b)
 
 
 /* lex_order -- comparison for "lexical" ordering of cubes */
-int lex_order(pset *a, pset *b)
+int lex_order(const void *a, const void *b)
 {
-    register pset a1 = *a, b1 = *b;
+    register pset a1 = *(const pset *)a, b1 = *(const pset *)b;
     register int i = LOOP(a1);
     do
 	if (a1[i] > b1[i]) return -1; else if (a1[i] < b1[i]) return 1;
@@ -425,9 +425,9 @@ int lex_order(pset *a, pset *b)
 
 
 /* d1_order -- comparison for distance-1 merge routine */
-int d1_order(pset *a, pset *b)
+int d1_order(const void *a, const void *b)
 {
-    register pset a1 = *a, b1 = *b, c1 = cube.temp[0];
+    register pset a1 = *(const pset *)a, b1 = *(const pset *)b, c1 = cube.temp[0];
     register int i = LOOP(a1);
     register unsigned int x1, x2;
     do
