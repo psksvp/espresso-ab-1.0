@@ -188,8 +188,8 @@ static pcover compl_merge(pset *T1, pset_family L, pset_family R, register pset 
 
     /* Sort the arrays for a distance-1 merge */
     (void) set_copy(cube.temp[0], cube.var_mask[var]);
-    qsort((char *) (L1 = sf_list(L)), L->count, sizeof(pset), (qsort_compare_func) d1_order);
-    qsort((char *) (R1 = sf_list(R)), R->count, sizeof(pset), (qsort_compare_func) d1_order);
+    qsort((char *) (L1 = sf_list(L)), L->count, sizeof(pset), d1_order);
+    qsort((char *) (R1 = sf_list(R)), R->count, sizeof(pset), d1_order);
 
     /* Perform distance-1 merge */
     compl_d1merge(L1, R1);

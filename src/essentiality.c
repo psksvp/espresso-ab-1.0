@@ -163,8 +163,8 @@ etr_order(pset_family F, pset_family E, pset_family R, pset c, pset d)
 		}
 	}
 
-	qsort(unate_list,unate_count,sizeof(VAR),(qsort_compare_func) ascending);
-	qsort(binate_list,binate_count,sizeof(VAR),(qsort_compare_func) ascending);
+	qsort(unate_list,unate_count,sizeof(VAR),ascending);
+	qsort(binate_list,binate_count,sizeof(VAR),ascending);
 
 	variable_head = 0;
 	variable_count = 0;
@@ -196,10 +196,10 @@ etr_order(pset_family F, pset_family E, pset_family R, pset c, pset d)
 }
 
 int
-ascending(VAR *p1, VAR *p2)
+ascending(const void *p1, const void *p2)
 {
-	int f1 = p1->free_count;
-	int f2 = p2->free_count;
+	int f1 = ((const VAR *)p1)->free_count;
+	int f2 = ((const VAR *)p2)->free_count;
 
 	if(f1 > f2){
 		return 1;

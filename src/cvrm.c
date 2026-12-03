@@ -100,7 +100,7 @@ pcover unravel(pset_family B, int start)
 /* lex_sort -- sort cubes in a standard lexical fashion */
 pcover lex_sort(pset_family T)
 {
-    pcover T1 = sf_unlist(sf_sort(T, (qsort_compare_func) lex_order), T->count, T->sf_size);
+    pcover T1 = sf_unlist(sf_sort(T, lex_order), T->count, T->sf_size);
     free_cover(T);
     return T1;
 }
@@ -109,7 +109,7 @@ pcover lex_sort(pset_family T)
 /* size_sort -- sort cubes by their size */
 pcover size_sort(pset_family T)
 {
-    pcover T1 = sf_unlist(sf_sort(T, (qsort_compare_func) descend), T->count, T->sf_size);
+    pcover T1 = sf_unlist(sf_sort(T, descend), T->count, T->sf_size);
     free_cover(T);
     return T1;
 }
@@ -164,7 +164,7 @@ pcover sort_reduce(pset_family T)
     foreach_set(T, last, p)
 	PUTSIZE(p, ((n - cdist(largest,p)) << 7) + MIN(set_ord(p),127));
 
-    qsort((char *) (T1 = sf_list(T)), T->count, sizeof(pcube), (qsort_compare_func) descend);
+    qsort((char *) (T1 = sf_list(T)), T->count, sizeof(pcube), descend);
     T_sorted = sf_unlist(T1, T->count, T->sf_size);
     free_cover(T);
 

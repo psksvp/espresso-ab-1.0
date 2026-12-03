@@ -353,7 +353,7 @@ void simplify_cubelist(pset *T)
     set_copy(cube.temp[0], T[0]);		/* retrieve cofactor */
 
     ncubes = CUBELISTSIZE(T);
-    qsort((char *) (T+2), ncubes, sizeof(pset), (qsort_compare_func) d1_order);
+    qsort((char *) (T+2), ncubes, sizeof(pset), d1_order);
 
     Tdest = T+2;
     /*   *Tdest++ = T[2];   */
